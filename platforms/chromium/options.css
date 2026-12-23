@@ -1,0 +1,23 @@
+:root{color-scheme:light dark;--paper:#f2f5fa;--text:#202124;--muted:#5f6368;--active:#0b57d0;--tint:#d9e9ff}
+body{display:flex;flex-direction:column;margin:clamp(24px,7vh,76px) auto 20px;width:min(980px,calc(100% - 48px));
+  background:var(--paper);color:var(--text);font:14px/1.5 "Segoe UI",system-ui,"Microsoft YaHei UI",sans-serif}
+h1{font-size:26px;font-weight:600;margin:0;letter-spacing:-.6px}
+header,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+nav a{padding:7px 16px;color:var(--muted);border-radius:20px;text-decoration:none;font-weight:500}
+nav a:hover{background:#8899aa20}
+nav a[aria-current]{background:var(--tint);color:var(--active)}
+p,footer{color:var(--muted);font-size:13px}
+p{margin:10px 0 22px}
+html.embedded body{width:100%;margin:0;background:var(--paper)}
+.embedded header{padding:6px 14px}
+.embedded h1{font-size:15px}
+.embedded p,.embedded footer{display:none}
+.embedded #ac-settings-mount{--panora-dialog-height:calc(100dvh - 54px)}
+footer{order:1;margin-top:14px;font-size:12px}
+@media(prefers-color-scheme:dark){
+  :root{--paper:#15181d;--text:#f1f3f4;--muted:#bdc1c6;--active:#a8c7fa;--tint:#16447b}
+}
+@media(max-width:700px){
+  body{width:calc(100% - 20px);margin-top:14px}h1{font-size:19px}
+  nav a{font-size:13px;padding:6px 10px}p{font-size:12px;margin-bottom:12px}
+}

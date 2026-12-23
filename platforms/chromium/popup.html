@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Panora</title>
+  <link rel="stylesheet" href="popup.css">
+  <script defer src="popup.js"></script>
+</head>
+<body>
+  <header>
+    <img src="Panora.svg" width="26" height="26" alt="">
+    <h1>Panora</h1>
+    <span id="engine"></span>
+  </header>
+  <main>
+    <p id="notice" role="status">正在读取设置…</p>
+    <section id="controls" hidden>
+      <div class="row">
+        <h2 id="heading">结果排列</h2>
+        <span id="current" role="status"></span>
+      </div>
+      <div class="modes" role="group" aria-labelledby="heading">
+        <button data-mode="0"><span class="sketch" aria-hidden="true"><i></i><i></i></span>原站</button>
+        <button data-mode="2"><span class="sketch" aria-hidden="true"><i></i></span>单列</button>
+        <button data-mode="3"><span class="sketch" aria-hidden="true"><i></i><i></i></span>双列</button>
+        <button data-mode="4"><span class="sketch" aria-hidden="true"><i></i><i></i><i></i></span>三列</button>
+        <button data-mode="5"><span class="sketch" aria-hidden="true"><i></i><i></i><i></i><i></i></span>四列</button>
+      </div>
+      <label class="row paging">连续翻页<input type="checkbox" role="switch" id="paging"></label>
+    </section>
+    <section id="welcome" hidden>
+      <h2>选择搜索引擎</h2>
+      <nav>
+        <a href="https://www.bing.com/" target="_blank" rel="noopener noreferrer">Bing</a>
+        <a href="https://www.google.com/" target="_blank" rel="noopener noreferrer">Google</a>
+        <a href="https://www.baidu.com/" target="_blank" rel="noopener noreferrer">百度</a>
+      </nav>
+      <p>打开搜索结果页后，即可在这里调整布局。若页面已打开，请刷新后重试。</p>
+    </section>
+  </main>
+  <footer hidden>
+    <button id="pause" title="仅暂停一次，再次刷新后自动恢复">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke-width="2.5"/></svg>
+      <span>暂停并刷新</span>
+    </button>
+    <button id="settings" class="primary">完整设置</button>
+  </footer>
+  <section id="embedded" hidden>
+    <button id="back" aria-label="返回快捷设置">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg>
+      返回快捷设置
+    </button>
+  </section>
+</body>
+</html>

@@ -1,0 +1,92 @@
+:root {
+  color-scheme: light dark;
+  --bg: #fff;
+  --ink: #202124;
+  --muted: #59616c;
+  --surface: #f3f6fa;
+  --hover: #e5ebf3;
+  --accent: #125dcc;
+  --on-accent: white;
+  --soft: #d9e9ff;
+  --bar: #959fab;
+  --track: #8492a6;
+  color: var(--ink);
+  background: var(--bg);
+  font: 14px/1.5 "Segoe UI", system-ui, "Microsoft YaHei UI", sans-serif;
+}
+@media (prefers-color-scheme:dark) {
+  :root {
+    --bg: #202329;
+    --ink: #f1f3f4;
+    --muted: #bdc1c6;
+    --surface: #2b3039;
+    --hover: #ffffff12;
+    --accent: #a8c7fa;
+    --on-accent: #062e6f;
+    --soft: #203f69;
+    --bar: #9aa3af;
+    --track: #727d8e;
+  }
+}
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body { width: 372px; margin: 0 }
+button, a, label, header, footer, .row { display: flex; align-items: center }
+button, a {
+  border: 0; border-radius: 7px; font: inherit; color: inherit; cursor: pointer;
+  background: transparent; justify-content: center; gap: 6px; padding: 7px 10px;
+  text-decoration: none;
+}
+button:enabled:hover, a:hover { background: var(--hover) }
+button:disabled, input:disabled { cursor: progress }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
+svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.8 }
+header { padding: 12px 16px; gap: 8px; background: var(--surface) }
+h1, h2 { margin: 0; font-weight: 600 }
+h1 { font-size: 18px; letter-spacing: -.5px }
+h2 { font-size: 14px }
+#engine, #current, p { font-size: 12px; color: var(--muted) }
+#engine { margin-left: auto }
+body.expanded { width: 620px }
+body.expanded > :not(#embedded) { display: none }
+#back { margin: 4px 8px; color: var(--accent) }
+#embedded iframe { display: block; width: 100%; height: 548px; border: 0 }
+main { padding: 15px 16px }
+.row { justify-content: space-between }
+.modes, nav { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 6px; margin: 10px 0 16px }
+.modes button, nav a { background: var(--surface); border-radius: 10px }
+.modes button { padding: 10px 0 7px; flex-direction: column; font-size: 13px; color: var(--muted) }
+.modes button[aria-pressed=true], .modes button[aria-pressed=true]:hover {
+  --bar: var(--accent);
+  background: var(--soft); color: var(--accent); font-weight: 600;
+}
+.sketch { height: 20px; width: 35px; display: flex; gap: 2px; justify-content: center }
+.sketch i {
+  flex: 1;
+  --faint: color-mix(in srgb,var(--bar) 42%,transparent);
+  background: repeating-linear-gradient(var(--bar) 0 2px, transparent 2px 4px, var(--faint) 4px 6px,
+    transparent 6px 7px, var(--faint) 7px 9px, transparent 9px 11px);
+}
+[data-mode="0"] i:last-child { flex: .45; background: var(--faint); border-radius: 2px }
+[data-mode="2"] i { flex: 0 0 66% }
+.paging { cursor: pointer; padding: 3px 0 }
+#paging {
+  appearance: none; margin: 0; border-radius: 12px; border: 0; background: var(--track);
+  width: 36px; height: 20px; cursor: inherit;
+}
+#paging::before { content: ""; display: block; width: 14px; height: 14px; margin: 3px; background: white; border-radius: 50% }
+#paging:checked { background: var(--accent) }
+#paging:checked::before { background: var(--on-accent); transform: translateX(16px) }
+@media (prefers-reduced-motion:no-preference) { #paging::before { transition: transform .14s } }
+footer { padding: 11px 16px; justify-content: space-between; background: var(--surface) }
+#pause { margin-left: -8px; color: var(--muted) }
+.primary { background: var(--accent); color: var(--on-accent); padding-inline: 16px; font-weight: 500 }
+.primary:enabled:hover { background: color-mix(in srgb,var(--accent) 89%,var(--ink)) }
+.primary:only-child, #pause[hidden] + .primary { flex: 1 }
+nav { grid-template-columns: repeat(3,1fr); margin-bottom: 10px }
+p { margin: 0; line-height: 1.7 }
+@media (forced-colors:active) {
+  [aria-pressed=true] { outline: 2px solid Highlight; outline-offset: -3px }
+  #paging { appearance: auto }
+  #paging::before { display: none }
+}

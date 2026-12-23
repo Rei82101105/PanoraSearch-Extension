@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+*.log
+*.zip
+/*-paged.png
+/*-[0-9]*.png
+/dist/
+.DS_Store
+Thumbs.db
