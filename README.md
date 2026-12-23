@@ -4,26 +4,50 @@
 
 <h1 align="center">Panora</h1>
 
-<p align="center"><strong>让搜索，一览无余。</strong></p>
-<p align="center">为 Bing、Google 和百度打造的桌面浏览器扩展。宽屏并排看，竖屏接着读。</p>
+<p align="center"><strong>宽屏并排看，竖屏接着读。</strong></p>
+<p align="center">为 Bing、Google 和百度提供多列布局、连续翻页和内容过滤。支持桌面版 Edge 与 Chrome。</p>
 
 <p align="center">
-  <a href="https://github.com/Rei82101105/PanoraSearch-Extension/releases/download/v2.0.0-beta.3/Panora-Chromium-2.0.0-Beta-3.zip"><strong>下载 Beta 3 安装包</strong></a>　·　
-  <a href="https://github.com/Rei82101105/PanoraSearch-Extension/releases/tag/v2.0.0-beta.3">版本说明</a>　·　
-  <a href="docs/guide.md">使用指南</a>　·　
+  <a href="https://github.com/Rei82101105/PanoraSearch-Extension/releases/download/v2.0.0-beta.3/Panora-Chromium-2.0.0-Beta-3.zip"><strong>下载 Beta 3 安装包</strong></a>　·
+  <a href="https://github.com/Rei82101105/PanoraSearch-Extension/releases/tag/v2.0.0-beta.3">版本说明</a>　·
+  <a href="docs/guide.md">使用指南</a>　·
   <a href="https://github.com/Rei82101105/PanoraSearch-Extension/issues">反馈问题</a>
 </p>
 
-![Panora 的双列搜索结果，标题旁有序号和操作菜单，右下角是设置按钮](docs/images/results.png)
+<p align="center">
+  <a href="#原版对比">原版对比</a>　·
+  <a href="#安装到-edge-或-chrome">安装方法</a>　·
+  <a href="#功能实拍">功能实拍</a>　·
+  <a href="#常用设置">常用设置</a>
+</p>
 
-<p align="center"><sub>扩展实际运行截图，使用离线示例结果。已开启结果序号和操作菜单。</sub></p>
+![Bing 搜索 github，结果分成两列，蓝色焦点框停在第一条标题上](docs/images/results.png)
 
-## 一次设置，换个屏幕接着用
+<p align="center"><sub>Bing 实搜「github」 · 开启键盘浏览后，按 <kbd>J</kbd> 下一条，<kbd>K</kbd> 上一条，<kbd>Enter</kbd> 打开选中的结果。</sub></p>
 
-- **按窗口记住列数。** 在主屏用三列对比资料，拖到竖屏副屏后自动切回居中单列。只想用原站排版，也能保留翻页和拦截。
-- **决定首页留给谁。** AI 摘要、知识面板、图片和视频可以分别显示、折叠或隐藏。比如让 Bing 折叠摘要，Google 保持默认，百度隐藏右下角工具条。
-- **连续阅读搜索结果。** 滚动到页底自动加载，也可以改成点击加载。开启页码导航后，能直接跳回已经看过的页面。
-- **区分临时隐藏和长期拦截。** 这次搜索不想看某个站点，可以从标题旁的菜单临时隐藏。想长期过滤，再把域名加入拦截列表。
+## 原版对比
+
+以下截图均来自 Bing 在线搜索。左侧通过「暂停并刷新」查看原版，右侧启用 Panora。每组使用相同的搜索词、窗口尺寸和缩放比例。点击图片查看原图。
+
+| Bing 原版 | Panora 双列 |
+| :---: | :---: |
+| [![原版搜索北京大学，右侧留白，研究生招生网仅露出网址](docs/images/bing-campus-original.png)](docs/images/bing-campus-original.png) | [![双列下完整显示前六条结果，包括研究生招生网和图书馆](docs/images/bing-campus-two.png)](docs/images/bing-campus-two.png) |
+
+**查学校信息 · 1440 × 800**　搜索「北京大学」，双列把研究生招生网和图书馆放到了同一行，首屏就能看到两个入口。
+
+| Bing 原版 | Panora 三列 |
+| :---: | :---: |
+| [![原版搜索 Python，官网、下载和教程依次向下排列](docs/images/bing-python-original.png)](docs/images/bing-python-original.png) | [![三列下官网、下载和教程并排，首屏完整显示九条结果](docs/images/bing-python-three.png)](docs/images/bing-python-three.png) |
+
+**找开发资料 · 1740 × 880**　搜索「Python」，官网、下载页和中文教程并排放在第一行。这次搜索中，首屏能完整看到的结果从 5 条增加到 9 条。
+
+| Bing 原版 | Panora 居中单列 |
+| :---: | :---: |
+| [![竖屏窄窗搜索 github，原版搜索框右端超出窗口](docs/images/bing-portrait-original.png)](docs/images/bing-portrait-original.png) | [![竖屏窄窗中搜索框完整显示，结果按单列编号排列](docs/images/bing-portrait-single.png)](docs/images/bing-portrait-single.png) |
+
+**竖屏副屏 · 690 × 1090**　搜索「github」，缩窄窗口后，搜索框右侧的按钮仍在屏幕内。结果改为单列，长摘要随窗口宽度换行。
+
+想让主屏和副屏各用一套布局？在「外观布局 → 窗口布局」选「按尺寸记忆」，再分别设置列数。[查看窗口分类](docs/guide.md#按引擎和窗口设置)
 
 ## 安装到 Edge 或 Chrome
 
@@ -36,7 +60,29 @@
 
 > **从旧版升级**　先在「数据管理」导出备份。将新文件解压到原目录，保持 `manifest.json` 路径不变，再到扩展管理页点击「重新加载」并刷新搜索页。请保留原扩展，卸载可能导致本地设置丢失。
 
-## 试试这几种设置
+## 功能实拍
+
+### 找 GitHub 文档，暂时隐藏主站
+
+在「搜索体验」开启「显示结果操作菜单」，点击标题旁的 **•••**。确认菜单顶部是 `github.com` 后，选择「本次隐藏该站」。菜单里也能复制真实链接，或只搜索这个站点。
+
+| ① 打开结果菜单 | ② 隐藏后，文档和帮助中心仍然可见 |
+| :---: | :---: |
+| [![首条结果的操作菜单局部，列出复制真实链接、搜索该站点和本次隐藏该站](docs/images/result-menu.png)](docs/images/result-menu.png) | [![github.com 已隐藏，help.github.com 和 docs.github.com 仍显示在列表里](docs/images/hide-site.png)](docs/images/hide-site.png) |
+
+继续翻页时，Panora 也会隐藏来自 `github.com` 的结果。点击顶部的 `github.com ×` 可立即恢复，刷新页面或换词也会清除临时隐藏。要长期过滤这个域名和子域名，可使用「域名拦截」。
+
+### 连续翻页，遇到重复结果就停下
+
+选择「滚动加载」后，滚动到页底就能接着读下一页。打开「显示页码导航」后，可以从左下角跳回已经加载的页面。
+
+| 搜索「视觉中国」 · 接着读第 3 页 | 搜索「github」 · 下一页没有新链接 |
+| :---: | :---: |
+| [![第 3 页分隔线下方从结果 11 继续编号，左下角显示已载入两页](docs/images/page-break.png)](docs/images/page-break.png) | [![右下角提示结果重复，并提供重试和跳过此页](docs/images/duplicate-page.png)](docs/images/duplicate-page.png) |
+
+整页重复时，Panora 会暂停加载。可以点「重试」，如果还有后续页面，也可以点「跳过此页」。左图跳过了重复的第 2 页，因此页码是 3，结果编号仍从 11 接着排。
+
+## 常用设置
 
 | 想做什么 | 在 Panora 中怎么设置 |
 | --- | --- |
@@ -47,11 +93,15 @@
 | 少用鼠标 | 打开「搜索体验 → 键盘浏览结果」，用 <kbd>J</kbd> 和 <kbd>K</kbd> 切换结果，<kbd>Enter</kbd> 打开。 |
 
 <details>
-<summary><strong>查看设置界面</strong>　宽屏浅色布局与竖屏深色内容模块</summary>
+<summary><strong>查看页内设置实拍</strong>　横屏调整列数，竖屏按引擎管理 AI 摘要</summary>
 
-![宽屏下的外观布局设置](docs/images/layout.png)
+点击搜索页右下角的 **P** 打开设置，按 <kbd>Esc</kbd> 返回结果。选择「原站布局」也能继续使用翻页和拦截。
 
-![竖屏下的内容模块设置，Bing 的 AI 摘要已折叠，相关搜索已隐藏](docs/images/modules.png)
+![在 Bing 搜索页打开外观布局，选择双列并开启结果序号](docs/images/layout.png)
+
+在「内容模块」中单独设置每个引擎。下图把 Bing 的 AI 摘要设为「折叠」，保留知识面板、图片、视频和相关搜索。
+
+<p align="center"><img src="docs/images/modules.png" width="540" alt="1080 × 1440 竖屏深色设置，Bing 的 AI 摘要选择折叠"></p>
 
 </details>
 
